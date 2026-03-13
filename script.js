@@ -1,12 +1,27 @@
-let texto = document.getElementById("texto");
+// selecao dos elementos
+let input = document.getElementById("novoItem");//pelo id
+let btnAdicionar = document.getElementById("btnAdicionar");
+let lista = document.getElementById("listaItens");
+let mensagem = document.getElementById("mensagem");
 
-// seleciona o botao
-let btnMudar = document.getElementById("btnMudar");
+// clique no botao
+btnAdicionar.addEventListener("click", () => {
 
-// evento de clique no botão
-btnMudar.addEventListener("click", () => {
+    let valor = input.value;
 
-    // altera o texto
-    texto.innerText = "texto alterado com js!😝😝";
+    if (valor !== "") {
+        // cria um novo item da lista
+        let li = document.createElement("li");// cria um novo elemento <li>, ainda não está na página
+        li.innerText = valor;// coloca o texto digitado no input dentro do <li>
+        li.classList.add("list-group-item");//estilizar o item
+        lista.appendChild(li); //adiciona o elemento como filho do elemento especificado
+
+        // limpa input e mensagem
+        input.value = "";
+        mensagem.innerText = "";
+    } else {
+        // mostra mensagem de aviso
+        mensagem.innerText = "por favor, digite algum item!";
+    }
 
 });
