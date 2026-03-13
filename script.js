@@ -1,27 +1,33 @@
-// selecao dos elementos
-let input = document.getElementById("novoItem");//pelo id
-let btnAdicionar = document.getElementById("btnAdicionar");
-let lista = document.getElementById("listaItens");
-let mensagem = document.getElementById("mensagem");
+// selecao
+let inputTarefa = document.getElementById("inputTarefa");
+let btnAdicionar = document.getElementById("btnAdicionar"); 
+let listaTarefas = document.getElementById("listaTarefas"); // <ul> da lista
+let mensagem = document.getElementById("mensagem");// msg
 
-// clique no botao
+// evento de clique no botao
 btnAdicionar.addEventListener("click", () => {
 
-    let valor = input.value;
+    let texto = inputTarefa.value;// lê o texto digitado no input
 
-    if (valor !== "") {
-        // cria um novo item da lista
-        let li = document.createElement("li");// cria um novo elemento <li>, ainda não está na página
-        li.innerText = valor;// coloca o texto digitado no input dentro do <li>
-        li.classList.add("list-group-item");//estilizar o item
-        lista.appendChild(li); //adiciona o elemento como filho do elemento especificado
-
-        // limpa input e mensagem
-        input.value = "";
-        mensagem.innerText = "";
+    //se o campo está vazio
+    if (texto === "") {
+        mensagem.innerText = "tarefa vazia!!";// mostra aviso
+        mensagem.classList.remove("text-success");// remove qualquer classe de sucesso anterior
+        mensagem.classList.add("text-danger");// adiciona classe de erro do Bootstrap
     } else {
-        // mostra mensagem de aviso
-        mensagem.innerText = "por favor, digite algum item!";
+        // cricao <li>
+        let li = document.createElement("li");      
+        li.innerText = texto;// insere o texto digitado
+        li.classList.add("list-group-item");  
+
+        listaTarefas.appendChild(li);// adiciona o <li> dentro da <ul>
+
+        inputTarefa.value = "";// limpa o campo input
+
+        // sucesso
+        mensagem.innerText = "tarefa adicionada!!";
+        mensagem.classList.remove("text-danger"); // remove qualquer classe de erro anterior
+        mensagem.classList.add("text-success"); 
     }
 
 });
